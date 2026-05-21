@@ -1,0 +1,449 @@
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:
+  "Segoe UI Emoji",
+  "Apple Color Emoji",
+  sans-serif;
+
+  overflow:hidden;
+
+  height:100vh;
+
+  color:white;
+}
+
+/* PAGES */
+
+.page{
+  position:relative;
+
+  display:none;
+
+  width:100%;
+
+  height:100vh;
+
+  overflow:hidden;
+
+  justify-content:center;
+
+  align-items:center;
+
+  flex-direction:column;
+
+  text-align:center;
+
+  padding:20px;
+
+  animation:fade 1s;
+}
+
+.active{
+  display:flex;
+}
+
+/* BACKGROUND IMAGES */
+
+#page1{
+  background:url("./images/bg1.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+#page2{
+  background:url("./images/bg2.jpg");
+  background-size:cover;
+  background-position:center;
+}
+
+/* PAGE 3 VIDEO BACKGROUND */
+
+#page3{
+  position:relative;
+}
+
+/* BACKGROUND VIDEO */
+
+.bg-video{
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  z-index:-2;
+}
+
+/* DARK OVERLAY */
+
+.page::after{
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:rgba(0,0,0,.45);
+
+  z-index:-1;
+}
+
+/* CONTENT */
+
+.content{
+  position:relative;
+
+  z-index:2;
+}
+
+/* TEXT */
+
+h1{
+  font-size:55px;
+
+  margin-bottom:20px;
+}
+
+p{
+  font-size:22px;
+
+  max-width:700px;
+}
+
+/* BUTTONS */
+
+button{
+  margin-top:30px;
+
+  padding:14px 35px;
+
+  border:none;
+
+  border-radius:50px;
+
+  background:white;
+
+  color:#ff006e;
+
+  font-size:18px;
+
+  font-weight:bold;
+
+  cursor:pointer;
+
+  transition:.3s;
+}
+
+button:hover{
+  transform:scale(1.1);
+}
+
+/* NOTE */
+
+.note{
+  background:rgba(255,255,255,.15);
+
+  padding:30px;
+
+  border-radius:20px;
+
+  backdrop-filter:blur(10px);
+
+  font-size:28px;
+
+  max-width:600px;
+
+  margin-top:20px;
+}
+
+/* BUTTON GROUP */
+
+.btns{
+  display:flex;
+
+  gap:20px;
+}
+
+/* HEARTS */
+
+.hearts::before,
+.hearts::after{
+
+  content:"❤️ ❤️ ❤️ ❤️ ❤️";
+
+  position:absolute;
+
+  width:100%;
+
+  font-size:35px;
+
+  animation:float 10s linear infinite;
+
+  opacity:.5;
+}
+
+.hearts::after{
+  top:50%;
+
+  animation-duration:15s;
+}
+
+/* RESULT */
+
+#result{
+  margin-top:30px;
+
+  font-size:35px;
+
+  color:#fff;
+}
+
+/* VIDEO SECTION */
+
+.video-container{
+  display:flex;
+
+  gap:25px;
+
+  flex-wrap:wrap;
+
+  justify-content:center;
+
+  margin-top:40px;
+
+  max-height:70vh;
+
+  overflow-y:auto;
+
+  padding-bottom:120px;
+}
+
+.video-card{
+  width:280px;
+
+  background:rgba(255,255,255,.12);
+
+  border-radius:25px;
+
+  overflow:hidden;
+
+  backdrop-filter:blur(10px);
+
+  animation:floatCard 3s ease-in-out infinite;
+
+  box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.video-card:nth-child(2){
+  animation-delay:1s;
+}
+
+.video-card:nth-child(3){
+  animation-delay:2s;
+}
+
+.video-card video{
+  width:100%;
+
+  height:320px;
+
+  object-fit:cover;
+}
+
+.thought{
+  padding:18px;
+
+  font-size:18px;
+
+  color:white;
+
+  line-height:1.5;
+}
+
+/* HUG EFFECT */
+
+.hug-box{
+  margin-top:20px;
+
+  animation:pop .8s ease;
+}
+
+.hugs{
+  font-size:55px;
+
+  margin:20px 0;
+
+  animation:bounce 1s infinite;
+}
+
+.kiss{
+  font-size:24px;
+}
+
+.floating-hug{
+  position:fixed;
+
+  bottom:-50px;
+
+  font-size:40px;
+
+  animation:fly linear forwards;
+
+  z-index:999;
+}
+
+/* NEXT BUTTON PAGE 2 */
+
+#page2 button{
+  position:fixed;
+
+  bottom:20px;
+
+  right:20px;
+
+  z-index:9999;
+}
+
+/* ANIMATIONS */
+
+@keyframes fade{
+
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes float{
+
+  from{
+    transform:translateY(100vh);
+  }
+
+  to{
+    transform:translateY(-100vh);
+  }
+}
+
+@keyframes floatCard{
+
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-15px);
+  }
+}
+
+@keyframes fly{
+
+  from{
+    transform:translateY(0) rotate(0deg);
+    opacity:1;
+  }
+
+  to{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+@keyframes bounce{
+
+  0%,100%{
+    transform:translateY(0);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+@keyframes pop{
+
+  from{
+    transform:scale(.5);
+    opacity:0;
+  }
+
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  h1{
+    font-size:38px;
+  }
+
+  p{
+    font-size:18px;
+  }
+
+  .note{
+    font-size:22px;
+  }
+
+  .video-card{
+    width:90%;
+  }
+
+  .video-card video{
+    height:280px;
+  }
+}
+/* PAGE 3 FIX */
+
+#page3{
+  position:relative;
+}
+
+/* CONTENT ABOVE VIDEO */
+
+.content{
+  position:relative;
+
+  z-index:10;
+}
+
+/* VIDEO BACKGROUND */
+
+.bg-video{
+  position:absolute;
+
+  top:0;
+  left:0;
+
+  width:100%;
+  height:100%;
+
+  object-fit:cover;
+
+  z-index:-2;
+}
+#page4{
+  background:url("./images/bg4.jpg");
+
+  background-size:cover;
+
+  background-position:center;
+}

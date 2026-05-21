@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>I Miss You ❤️</title>
+
+  <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+
+  <!-- Floating Hearts -->
+  <div class="hearts"></div>
+
+  <!-- PAGE 1 -->
+  <section class="page active" id="page1">
+
+    <h1>I Miss You 🌙</h1>
+
+    <p>
+      Every moment without you feels incomplete.
+    </p>
+
+    <button onclick="nextPage(2)">
+      Next ➡
+    </button>
+
+  </section>
+
+  <!-- PAGE 2 -->
+  <section class="page" id="page2">
+
+    <h1>Thinking About You 💭</h1>
+
+    <div class="video-container">
+
+      <!-- Video 1 -->
+      <div class="video-card">
+
+        <video width="100%" controls>
+          <source src="./videos/video1.mp4" type="video/mp4">
+        </video>
+
+        <div class="thought">
+          Working and thinking about him ❤️
+        </div>
+
+      </div>
+
+      <!-- Video 2 -->
+      <div class="video-card">
+
+        <video width="100%" controls>
+          <source src="./videos/video2.mp4" type="video/mp4">
+        </video>
+
+        <div class="thought">
+          Missing him while eating 🥺
+        </div>
+
+      </div>
+
+      <!-- Video 3 -->
+      <div class="video-card">
+
+        <video width="100%" controls>
+          <source src="./videos/video3.mp4" type="video/mp4">
+        </video>
+
+        <div class="thought">
+          Thinking about old memories ✨
+        </div>
+
+      </div>
+
+      <!-- Video 4 -->
+      <div class="video-card">
+
+        <video width="100%" controls>
+          <source src="./videos/video4.mp4" type="video/mp4">
+        </video>
+
+        <div class="thought">
+          Waiting for his message 💌
+        </div>
+
+      </div>
+
+    </div>
+
+    <button onclick="nextPage(3)">
+      Next ➡
+    </button>
+
+  </section>
+
+  <!-- PAGE 3 -->
+  <section class="page" id="page3">
+
+    <!-- Background Video -->
+    <video class="bg-video" autoplay muted loop playsinline>
+
+      <source src="./videos/bg3.mp4" type="video/mp4">
+
+    </video>
+
+    <!-- Content -->
+    <div class="content">
+
+      <h1>Cute Note 💌</h1>
+
+      <div class="note">
+        “No matter where life takes us,
+        my heart always finds you.”
+      </div>
+
+      <button onclick="nextPage(4)">
+        Next ➡
+      </button>
+
+    </div>
+
+  </section>
+
+  <!-- PAGE 4 -->
+  <section class="page" id="page4">
+
+    <h1>Did You Miss Me? 🥺</h1>
+
+    <div class="btns">
+
+      <button onclick="love()">
+        Yes ❤️
+      </button>
+
+      <button class="no" onclick="hate()">
+        No 💔
+      </button>
+
+    </div>
+
+    <p id="result"></p>
+
+  </section>
+
+  <script src="index.js"></script>
+
+</body>
+</html>
